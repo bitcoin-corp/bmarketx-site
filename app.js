@@ -88,7 +88,7 @@
 
   // live BSV price (USD), so every price also shows what it costs in BSV
   let usdPerBsv = null;
-  const priceReady = fetch('https://api.whatsonchain.com/v1/bsv/main/exchangerate').then((r) => r.json())
+  const priceReady = fetch('/api/rate').then((r) => r.json())
     .then((j) => { usdPerBsv = +j.rate || null; document.querySelectorAll('[data-bsv]').forEach(fillBsv); }).catch(() => {});
   function fillBsv(el) { if (usdPerBsv) el.textContent = `≈ ${(+el.dataset.bsv / 100 / usdPerBsv).toFixed(5)} BSV`; }
   const usd = (c) => '$' + (c / 100).toFixed(2);
